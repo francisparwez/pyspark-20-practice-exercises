@@ -116,29 +116,9 @@ pyspark-20-practice-exercises/
 │
 ├── README.md
 │
-├── beginner/
-│   ├── q01_create_first_dataframe.py
-│   ├── q02_select_specific_columns.py
-│   ├── q03_filter_rows.py
-│   ├── q04_create_new_column.py
-│   ├── q05_rename_and_drop_columns.py
-│   ├── q06_sort_dataframe.py
-│   ├── q07_handle_missing_values.py
-│   ├── q08_remove_duplicates.py
-│   ├── q09_basic_statistics.py
-│   └── q10_group_by.py
-│
-└── intermediate/
-    ├── q11_conditional_columns.py
-    ├── q12_multiple_aggregations.py
-    ├── q13_group_by_having.py
-    ├── q14_dataframe_joins.py
-    ├── q15_top_n_employees.py
-    ├── q16_employee_ranking.py
-    ├── q17_running_total.py
-    ├── q18_lag_previous_row.py
-    ├── q19_customer_purchase_analysis.py
-    └── q20_pyspark_data_engineering_challenge.py
+└── beginner/
+    ├── q01_create_first_dataframe.py
+    └── q02_select_specific_columns.py
 ```
 
 ## 📈 Progress Tracker
@@ -146,7 +126,7 @@ pyspark-20-practice-exercises/
 ### Beginner Level
 
 - [x] Q01 – Create Your First DataFrame
-- [ ] Q02 – Select Specific Columns
+- [x] Q02 – Select Specific Columns
 - [ ] Q03 – Filter Rows
 - [ ] Q04 – Create a New Column
 - [ ] Q05 – Rename and Drop Columns
@@ -186,6 +166,21 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `show()`, `printSchema()`, `stop()`
+
+#### Q02 – Select Specific Columns
+
+**Objective:** Use the DataFrame created from the customer sample data to select and display specific columns.
+
+**Implementation:**
+
+- Initialized a SparkSession named `CustomersDataFrame` using `local[*]` for local execution.
+- Created a DataFrame containing the same five customer records with `id`, `name`, `age`, and `city` fields.
+- Used `select("name", "city")` to display only the customer names and cities.
+- Used `select("name", "age")` to display only the customer names and ages.
+- Displayed both selected DataFrames using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `select()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
