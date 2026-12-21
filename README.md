@@ -118,7 +118,8 @@ pyspark-20-practice-exercises/
 │
 └── beginner/
     ├── q01_create_first_dataframe.py
-    └── q02_select_specific_columns.py
+    ├── q02_select_specific_columns.py
+    └── q03_filter_row.py
 ```
 
 ## 📈 Progress Tracker
@@ -127,7 +128,7 @@ pyspark-20-practice-exercises/
 
 - [x] Q01 – Create Your First DataFrame
 - [x] Q02 – Select Specific Columns
-- [ ] Q03 – Filter Rows
+- [x] Q03 – Filter Rows
 - [ ] Q04 – Create a New Column
 - [ ] Q05 – Rename and Drop Columns
 - [ ] Q06 – Sort a DataFrame
@@ -181,6 +182,24 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `select()`, `show()`, `stop()`
+
+#### Q03 – Filter Rows
+
+**Objective:** Filter the customer DataFrame to retrieve records that satisfy specific age and city conditions.
+
+**Implementation:**
+
+- Initialized a SparkSession named `CustomersDataFrame` using `local[*]` for local execution.
+- Created a DataFrame containing the same five customer records with `id`, `name`, `age`, and `city` fields.
+- Imported `col` from `pyspark.sql.functions` to reference DataFrame columns in filter conditions.
+- Used `filter(col("age") > 25)` to find people older than 25.
+- Used `filter(col("city") == "Karachi")` to find people who live in Karachi.
+- Used `filter(col("age") <= 25)` to find people aged 25 or younger.
+- Combined two conditions with the `&` operator inside `filter()` to find people who live in Lahore and are older than 25.
+- Displayed each filtered result using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `filter()`, comparison operators (`>`, `==`, `<=`), `&`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
