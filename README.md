@@ -113,14 +113,13 @@ spark = SparkSession.builder \
 
 ```text
 pyspark-20-practice-exercises/
-│
-├── README.md
-│
-└── beginner/
-    ├── q01_create_first_dataframe.py
-    ├── q02_select_specific_columns.py
-    ├── q03_filter_row.py
-    └── q04_create_a_new_column.py
+├── beginner
+│   ├── q01_create_first_dataframe.py
+│   ├── q02_select_specific_columns.py
+│   ├── q03_filter_row.py
+│   ├── q04_create_a_new_column.py
+│   └── q05_rename__drop_columns.py
+└── README.md
 ```
 
 ## 📈 Progress Tracker
@@ -131,7 +130,7 @@ pyspark-20-practice-exercises/
 - [x] Q02 – Select Specific Columns
 - [x] Q03 – Filter Rows
 - [x] Q04 – Create a New Column
-- [ ] Q05 – Rename and Drop Columns
+- [x] Q05 – Rename and Drop Columns
 - [ ] Q06 – Sort a DataFrame
 - [ ] Q07 – Handle Missing Values
 - [ ] Q08 – Remove Duplicate Rows
@@ -216,6 +215,22 @@ pyspark-20-practice-exercises/
 - Displayed the selected columns using `show()`.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `withColumn()`, column expressions, `select()`, `show()`
+
+#### Q05 – Rename and Drop Columns
+
+**Objective:** Rename the `salary` column to `monthly_salary`, create an `annual_salary` column by multiplying the monthly salary by 12, remove the original `id` column, and display the final DataFrame.
+
+**Implementation:**
+
+- Initialized a SparkSession with the application name `RenameDropColumns`.
+- Created a DataFrame containing five records with `id`, `name`, and `salary` fields.
+- Used `withColumnRenamed("salary", "monthly_salary")` to rename the salary column.
+- Used `withColumn()` with `col("monthly_salary") * 12` to create the `annual_salary` column.
+- Used `drop("id")` to remove the original ID column.
+- Displayed the final DataFrame using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `withColumnRenamed()`, `withColumn()`, `col()`, `drop()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
