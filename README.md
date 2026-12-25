@@ -131,7 +131,7 @@ pyspark-20-practice-exercises/
 - [x] Q03 – Filter Rows
 - [x] Q04 – Create a New Column
 - [x] Q05 – Rename and Drop Columns
-- [ ] Q06 – Sort a DataFrame
+- [x] Q06 – Sort a DataFrame
 - [ ] Q07 – Handle Missing Values
 - [ ] Q08 – Remove Duplicate Rows
 - [ ] Q09 – Calculate Basic Statistics
@@ -231,6 +231,22 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `withColumnRenamed()`, `withColumn()`, `col()`, `drop()`, `show()`, `stop()`
+
+#### Q06 – Sort a DataFrame
+
+**Objective:** Sort the employee DataFrame by salary in ascending order, by salary in descending order, and by salary in descending order followed by employee name in ascending order.
+
+**Implementation:**
+
+- Initialized a SparkSession with the application name `SortDataFrame`.
+- Created a DataFrame containing five employee records with `id`, `name`, and `salary` fields.
+- Used `orderBy(col("salary").asc())` to sort employees from the lowest to the highest salary.
+- Used `orderBy(col("salary").desc())` to sort employees from the highest to the lowest salary.
+- Used `orderBy(col("salary").desc(), col("name").asc())` to sort by salary descending and then name ascending.
+- Displayed each sorted DataFrame using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `orderBy()`, `asc()`, `desc()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
