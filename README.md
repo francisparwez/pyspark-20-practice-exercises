@@ -132,7 +132,7 @@ pyspark-20-practice-exercises/
 - [x] Q04 – Create a New Column
 - [x] Q05 – Rename and Drop Columns
 - [x] Q06 – Sort a DataFrame
-- [ ] Q07 – Handle Missing Values
+- [x] Q07 – Handle Missing Values
 - [ ] Q08 – Remove Duplicate Rows
 - [ ] Q09 – Calculate Basic Statistics
 - [ ] Q10 – Group By
@@ -247,6 +247,23 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `orderBy()`, `asc()`, `desc()`, `show()`, `stop()`
+
+#### Q07 – Handle Missing Values
+
+**Objective:** Identify the number of missing values in each DataFrame column, remove rows containing missing values, and replace missing `age` and `salary` values with `0`.
+
+**Implementation:**
+
+- Initialized a SparkSession with the application name `HandleMissingValues`.
+- Created a DataFrame containing five records with `id`, `name`, `age`, and `salary` fields, including missing values represented by `None`.
+- Imported `col` and `sum` from `pyspark.sql.functions` to count missing values in each column.
+- Used `col(c).isNull().cast("int")` with `sum()` to calculate the number of missing values for every column.
+- Used `dropna()` to remove rows containing missing values and displayed the resulting DataFrame.
+- Used `fillna({"age": 0, "salary": 0})` to replace missing age and salary values with `0` in a single DataFrame.
+- Displayed the missing-value counts, the DataFrame without missing rows, and the filled DataFrame using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `isNull()`, `cast()`, `sum()`, `dropna()`, `fillna()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
