@@ -133,7 +133,7 @@ pyspark-20-practice-exercises/
 - [x] Q05 – Rename and Drop Columns
 - [x] Q06 – Sort a DataFrame
 - [x] Q07 – Handle Missing Values
-- [ ] Q08 – Remove Duplicate Rows
+- [x] Q08 – Remove Duplicate Rows
 - [ ] Q09 – Calculate Basic Statistics
 - [ ] Q10 – Group By
 
@@ -264,6 +264,24 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `col()`, `isNull()`, `cast()`, `sum()`, `dropna()`, `fillna()`, `show()`, `stop()`
+
+#### Q08 – Remove Duplicate Rows
+
+**Objective:** Count the rows in the DataFrame before and after removing duplicate records, display the deduplicated DataFrame, and remove duplicates based only on `name` and `city` as a bonus task.
+
+**Implementation:**
+
+- Initialized a SparkSession with the application name `RemoveDuplicateRows`.
+- Created a DataFrame containing six records with `id`, `name`, and `city` fields, including two repeated records.
+- Used `count()` to determine the number of rows before removing duplicates.
+- Used `dropDuplicates()` to remove rows with identical values across all columns.
+- Used `count()` again to determine the number of rows after removing duplicates.
+- Displayed the deduplicated DataFrame using `show()`.
+- As a bonus, used `dropDuplicates(["name", "city"])` to remove duplicates based only on the `name` and `city` columns.
+- Counted and displayed the resulting DataFrame after the bonus deduplication.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `count()`, `dropDuplicates()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
