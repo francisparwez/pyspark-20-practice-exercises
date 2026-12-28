@@ -118,7 +118,11 @@ pyspark-20-practice-exercises/
 │   ├── q02_select_specific_columns.py
 │   ├── q03_filter_row.py
 │   ├── q04_create_a_new_column.py
-│   └── q05_rename__drop_columns.py
+│   ├── q05_rename__drop_columns.py
+│   ├── q06_sort_a_dataframe.py
+│   ├── q07_handle_missing_values.py
+│   └── q08_remove_duplicate_rows.py
+├── practice.py
 └── README.md
 ```
 
