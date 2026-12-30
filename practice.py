@@ -19,7 +19,7 @@
 
 from pyspark.sql import SparkSession
 
-spark = SparkSession.builder.appName("CustomersDataFrame").master("local[*]").getOrCreate()
+spark = SparkSession.builder.appName("PracticeSession").master("local[*]").getOrCreate()
 
 data = [
     (1, "Ali", 25, "Karachi"),
@@ -41,5 +41,22 @@ df.printSchema()
 
 print("First 3 Rows:")
 df.show(n=3)
+
+# 2. Select Specific Columns
+# Using the DataFrame from Exercise 1:
+# Tasks:
+    # Select only name and city .
+    # Select only name and age .
+    # Display the results.
+# Concepts:
+    # select()
+
+# Select only name and city
+print("Selected Columns (name and city):")
+df.select("name", "city").show()
+
+# Select only name and age
+print("Selected Columns (name and age):")
+df.select("name", "age").show()
 
 spark.stop()

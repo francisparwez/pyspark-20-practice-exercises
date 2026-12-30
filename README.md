@@ -158,34 +158,33 @@ pyspark-20-practice-exercises/
 
 #### Q01 – Create Your First DataFrame
 
-**Objective:** Create a PySpark DataFrame, inspect its structure, display all records, and retrieve the first three rows.
+**Objective:** Practise creating a PySpark DataFrame, inspecting its structure, displaying all records, and retrieving the first three rows.
 
 **Implementation:**
 
-- Initialized a SparkSession named `CustomersDataFrame` using `local[*]` for local execution.
+- Initialized a SparkSession named `PracticeSession` using `local[*]` for local execution.
 - Created a dataset containing five customer records with `id`, `name`, `age`, and `city` fields.
 - Defined the column names using a list and created the DataFrame with `createDataFrame()`.
 - Used `show()` to display all records.
 - Used `printSchema()` to inspect the DataFrame schema and inferred column data types.
 - Used `show(n=3)` to display the first three records.
-- Stopped the SparkSession using `spark.stop()` after completing the operations.
+- Reused this DataFrame for Q02 in the same practice script.
 
-**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `show()`, `printSchema()`, `stop()`
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `show()`, `printSchema()`
 
 #### Q02 – Select Specific Columns
 
-**Objective:** Use the DataFrame created from the customer sample data to select and display specific columns.
+**Objective:** Practise selecting and displaying specific columns from the customer DataFrame created in Q01.
 
 **Implementation:**
 
-- Initialized a SparkSession named `CustomersDataFrame` using `local[*]` for local execution.
-- Created a DataFrame containing the same five customer records with `id`, `name`, `age`, and `city` fields.
+- Reused the DataFrame created in Q01 within the same `PracticeSession` SparkSession.
 - Used `select("name", "city")` to display only the customer names and cities.
 - Used `select("name", "age")` to display only the customer names and ages.
 - Displayed both selected DataFrames using `show()`.
-- Stopped the SparkSession using `spark.stop()` after completing the operations.
+- Stopped the SparkSession using `spark.stop()` after completing both exercises.
 
-**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `select()`, `show()`, `stop()`
+**Key Functions:** `select()`, `show()`, `stop()`
 
 #### Q03 – Filter Rows
 
