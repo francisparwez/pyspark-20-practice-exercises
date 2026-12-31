@@ -121,7 +121,8 @@ pyspark-20-practice-exercises/
 │   ├── q05_rename__drop_columns.py
 │   ├── q06_sort_a_dataframe.py
 │   ├── q07_handle_missing_values.py
-│   └── q08_remove_duplicate_rows.py
+│   ├── q08_remove_duplicate_rows.py
+│   └── q09_calculate_basic_statistics.py
 ├── practice.py
 └── README.md
 ```
@@ -138,7 +139,7 @@ pyspark-20-practice-exercises/
 - [x] Q06 – Sort a DataFrame
 - [x] Q07 – Handle Missing Values
 - [x] Q08 – Remove Duplicate Rows
-- [ ] Q09 – Calculate Basic Statistics
+- [x] Q09 – Calculate Basic Statistics
 - [ ] Q10 – Group By
 
 ### Intermediate Level
@@ -285,6 +286,24 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `count()`, `dropDuplicates()`, `show()`, `stop()`
+
+#### Q09 – Calculate Basic Statistics
+
+**Objective:** Calculate the total, average, minimum, and maximum employee salaries, along with the number of employees in the DataFrame.
+
+**Implementation:**
+
+- Initialized a SparkSession named `BasicStatistics` using `local[*]` for local execution.
+- Created a DataFrame containing five employee records with `id`, `employee`, and `salary` fields.
+- Imported `avg`, `count`, `max`, `min`, and `sum` from `pyspark.sql.functions`.
+- Used `agg()` to calculate all five statistics in a single aggregation.
+- Used `sum("salary")` to calculate the total salary and `avg("salary")` to calculate the average salary.
+- Used `min("salary")` and `max("salary")` to find the minimum and maximum salaries.
+- Used `count("id")` to calculate the number of employees.
+- Assigned descriptive output names using `alias()` and displayed the results using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `agg()`, `sum()`, `avg()`, `min()`, `max()`, `count()`, `alias()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
