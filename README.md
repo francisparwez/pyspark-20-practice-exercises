@@ -122,7 +122,8 @@ pyspark-20-practice-exercises/
 │   ├── q06_sort_a_dataframe.py
 │   ├── q07_handle_missing_values.py
 │   ├── q08_remove_duplicate_rows.py
-│   └── q09_calculate_basic_statistics.py
+│   ├── q09_calculate_basic_statistics.py
+│   └── q10_group_by.py
 ├── practice.py
 └── README.md
 ```
@@ -140,7 +141,7 @@ pyspark-20-practice-exercises/
 - [x] Q07 – Handle Missing Values
 - [x] Q08 – Remove Duplicate Rows
 - [x] Q09 – Calculate Basic Statistics
-- [ ] Q10 – Group By
+- [x] Q10 – Group By
 
 ### Intermediate Level
 
@@ -304,6 +305,24 @@ pyspark-20-practice-exercises/
 - Stopped the SparkSession using `spark.stop()` after completing the operations.
 
 **Key Functions:** `SparkSession.builder`, `createDataFrame()`, `agg()`, `sum()`, `avg()`, `min()`, `max()`, `count()`, `alias()`, `show()`, `stop()`
+
+#### Q10 – Group By
+
+**Objective:** Group employees by department and calculate the employee count, average salary, maximum salary, and total salary for each department. Sort the results by average salary from highest to lowest as a bonus task.
+
+**Implementation:**
+
+- Initialized a SparkSession named `DepartmentGroupBy` using `local[*]` for local execution.
+- Created a DataFrame containing seven employee records with `id`, `employee`, `department`, and `salary` fields.
+- Imported PySpark SQL functions using the `functions` alias `F`.
+- Used `groupBy("department")` to group employees by department.
+- Used `agg()` to calculate the employee count, average salary, maximum salary, and total salary for each department.
+- Used `F.round(..., 2)` to round average salaries to two decimal places and `alias()` to assign descriptive column names.
+- As a bonus, used `orderBy(F.col("avg_salary").desc())` to sort departments by average salary from highest to lowest.
+- Displayed the department summary using `show()`.
+- Stopped the SparkSession using `spark.stop()` after completing the operations.
+
+**Key Functions:** `SparkSession.builder`, `createDataFrame()`, `groupBy()`, `agg()`, `count()`, `avg()`, `round()`, `max()`, `sum()`, `alias()`, `orderBy()`, `col()`, `desc()`, `show()`, `stop()`
 
 ## 🎯 Learning Approach
 
